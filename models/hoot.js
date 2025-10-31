@@ -1,12 +1,16 @@
-const mongoose = require('mongoose');
+// models/user.js
+
+const mongoose = require("mongoose");
+
+// models/hoot.js
 
 const commentSchema = new mongoose.Schema(
   {
     text: {
       type: String,
-      required: true
+      required: true,
     },
-    author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+    author: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }
 );
@@ -24,14 +28,14 @@ const hootSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ['News', 'Sports', 'Games', 'Movies', 'Music', 'Television'],
+      enum: ["News", "Sports", "Games", "Movies", "Music", "Television"],
     },
-    author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    comments: [commentSchema]
+    author: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    comments: [commentSchema], // add here
   },
   { timestamps: true }
 );
 
-const Hoot = mongoose.model('Hoot', hootSchema);
+const Hoot = mongoose.model("Hoot", hootSchema);
 
 module.exports = Hoot;
